@@ -1,22 +1,23 @@
-# Yong Li Mini Market — 永利迷你市场
+# Yong Li Mini Market — 永利迷你超市
 
-A mobile-first mini market website for **Yong Li Mini Market**, Skudai, Johor.
+Live website for **Yong Li Mini Market**, Skudai, Johor.
 
-## Features
-- Bilingual (English + 中文) hero section
-- Today's Deals banner
-- Product categories & popular items grid
-- AI chat assistant (powered by Claude)
-- Store hours, address & Google Maps link
-- WhatsApp ordering CTA
+## 🌐 Live Site
+Hosted on GitHub Pages: **https://liutad.github.io/yong-li-mini-market/**
 
-## Stack
-- Plain HTML, CSS, JavaScript
-- Claude AI API for chat agent
+## ✨ Features
+- Bilingual EN + 中文
+- Today's Deals with discounts
+- Product grid with category filter
+- Shopping cart → WhatsApp checkout
+- AI chat assistant (Claude-powered)
+- Google Maps embed
+- Mobile-first, fully responsive
 
-## Deploy
-Deploy instantly with [Netlify](https://netlify.com) or [Vercel](https://vercel.com) by connecting this repo.
+## 🚀 Deploy
+Go to **Settings → Pages → Branch: main → Save**
+Your site will be live at `https://liutad.github.io/yong-li-mini-market/`
 
-## Store Info
-- **Address:** 33, Jalan Hang Lekir 20, Taman Skudai Baru, 81300 Skudai, Johor
-- **Hours:** Open daily until 22:30
+## 📍 Store
+33, Jalan Hang Lekir 20, Taman Skudai Baru, 81300 Skudai, Johor
+Open daily 8:00 AM – 10:30 PM

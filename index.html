@@ -1,115 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yong Li Mini Market — 永利迷你市场</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Yong Li Mini Market | 永利迷你超市 - Skudai, Johor</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#f7f7f7;color:#222;font-size:15px}
+a{text-decoration:none;color:inherit}
+nav{background:#c0392b;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:54px;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.nav-logo .badge{background:#fff;color:#c0392b;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+.nav-right{display:flex;align-items:center;gap:16px;font-size:13px}
+.nav-right span{opacity:.9;cursor:pointer}
+.cart-btn{background:#e8a020;color:#4a2800;border:none;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.hero{background:linear-gradient(135deg,#c0392b 60%,#922b21);color:#fff;padding:48px 20px 56px;text-align:center}
+.hero-loc{font-size:13px;opacity:.8;margin-bottom:12px}
+.hero h1{font-size:26px;font-weight:700;line-height:1.3;margin-bottom:10px}
+.hero p{font-size:14px;opacity:.88;line-height:1.6;max-width:420px;margin:0 auto 22px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:#e8a020;color:#4a2800;padding:12px 26px;border-radius:8px;font-weight:700;font-size:14px;border:none;cursor:pointer}
+.btn-wh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.65);padding:12px 26px;border-radius:8px;font-size:14px;cursor:pointer}
+.open-pill{margin-top:18px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 16px;border-radius:20px;font-size:13px}
+.open-dot{width:8px;height:8px;background:#4caf50;border-radius:50%;display:inline-block}
+.delivery-banner{background:#fff8e1;border-left:5px solid #e8a020;margin:14px 16px;padding:14px 18px;border-radius:0 8px 8px 0;display:flex;align-items:center;gap:14px}
+.delivery-banner .icon{font-size:22px}
+.delivery-banner strong{font-size:14px;color:#5c3d00;display:block;margin-bottom:2px}
+.delivery-banner p{font-size:12px;color:#7a5200}
+.section{padding:20px 16px}
+.section-title{font-size:17px;font-weight:700;margin-bottom:14px;color:#222}
+.section-title span{font-size:13px;color:#888;font-weight:400;margin-left:8px}
+.deals-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.deal-card{background:#fff;border-radius:10px;border:1px solid #eee;overflow:hidden;position:relative}
+.deal-badge{position:absolute;top:8px;left:8px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.deal-emoji{font-size:38px;text-align:center;padding:18px 0 8px}
+.deal-info{padding:0 12px 14px}
+.deal-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.deal-zh{font-size:11px;color:#888;margin-bottom:6px}
+.deal-price{color:#c0392b;font-weight:700;font-size:15px}
+.deal-old{font-size:11px;color:#999;text-decoration:line-through;margin-left:4px}
+.deal-add{width:100%;background:#c0392b;color:#fff;border:none;border-radius:6px;padding:7px;font-size:12px;cursor:pointer;margin-top:8px}
+.deal-add:hover{background:#a93226}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cat-tab{background:#fff;border:1px solid #ddd;border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.cat-tab.active,.cat-tab:hover{background:#c0392b;color:#fff;border-color:#c0392b}
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod-card{background:#fff;border:1px solid #eee;border-radius:10px;overflow:hidden}
+.prod-emoji-wrap{font-size:36px;text-align:center;padding:18px 0 10px;background:#fafafa}
+.prod-body{padding:10px 12px 14px}
+.prod-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.prod-zh{font-size:11px;color:#999;margin-bottom:6px}
+.prod-price-row{display:flex;align-items:center;justify-content:space-between}
+.prod-price{color:#c0392b;font-weight:700;font-size:14px}
+.prod-add{background:#c0392b;color:#fff;border:none;border-radius:6px;width:28px;height:28px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.info-card{background:#fff;border-radius:10px;border:1px solid #eee;overflow:hidden}
+.info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-bottom:1px solid #f0f0f0;font-size:13px;color:#555}
+.info-row:last-child{border-bottom:none}
+.info-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.info-label{font-weight:600;color:#222;display:block;margin-bottom:2px}
+.open-badge{background:#e8f5e9;color:#1b5e20;font-size:11px;padding:2px 8px;border-radius:20px}
+.map-embed{width:100%;height:180px;border:0;border-radius:10px;margin-top:12px}
+.popular-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pop-card{background:#fff;border:1px solid #eee;border-radius:10px;text-align:center;padding:14px 8px}
+.pop-emoji{font-size:28px;margin-bottom:6px}
+.pop-name{font-size:11px;font-weight:600;color:#333}
+.pop-price{font-size:12px;color:#c0392b;font-weight:700;margin-top:4px}
+.chat-fab{position:fixed;bottom:24px;right:20px;width:54px;height:54px;background:#c0392b;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:200}
+.chat-panel{position:fixed;bottom:88px;right:16px;width:320px;background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.18);z-index:200;display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{background:#c0392b;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.chat-dot{width:9px;height:9px;background:#4caf50;border-radius:50%}
+.chat-zh{font-size:12px;opacity:.8;margin-left:auto}
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid #eee}
+.quick-btn{background:#fff0f0;color:#c0392b;border:1px solid #f5c6c6;border-radius:16px;font-size:11px;padding:4px 10px;cursor:pointer}
+.chat-body{height:180px;overflow-y:auto;padding:12px}
+.ai-msg{background:#f0f0f0;border-radius:0 8px 8px 8px;padding:9px 12px;font-size:13px;max-width:85%;margin-bottom:8px;line-height:1.5}
+.user-msg{background:#c0392b;color:#fff;border-radius:8px 0 8px 8px;padding:9px 12px;font-size:13px;max-width:85%;margin-left:auto;margin-bottom:8px}
+.chat-input-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eee}
+.chat-input-row input{flex:1;border:1px solid #ddd;border-radius:8px;padding:8px 12px;font-size:13px;outline:none}
+.chat-input-row input:focus{border-color:#c0392b}
+.chat-send{background:#c0392b;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:15px}
+.wa-section{padding:0 16px 30px}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;border-radius:10px;padding:14px;font-size:15px;font-weight:700;width:100%;border:none;cursor:pointer}
+.wa-btn:hover{background:#1da856}
+footer{background:#1a1a1a;color:#aaa;text-align:center;padding:18px 16px;font-size:12px}
+footer a{color:#e8a020;margin:0 8px}
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:300}
+.cart-overlay.open{display:block}
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:300px;background:#fff;z-index:301;display:flex;flex-direction:column;box-shadow:-4px 0 20px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .3s}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{background:#c0392b;color:#fff;padding:16px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.cart-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+.cart-items{flex:1;overflow-y:auto;padding:16px}
+.cart-empty{text-align:center;color:#aaa;padding:40px 0;font-size:14px}
+.cart-footer{padding:16px;border-top:1px solid #eee}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:12px}
+.checkout-btn{width:100%;background:#25d366;color:#fff;border:none;border-radius:8px;padding:13px;font-size:14px;font-weight:700;cursor:pointer}
+@media(max-width:400px){.popular-grid{grid-template-columns:1fr 1fr}.chat-panel{width:calc(100vw - 32px)}}
+</style>
 </head>
 <body>
-
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <span><i class="fa-solid fa-location-dot"></i> Skudai, Johor</span>
-    <span class="open-status">&#x2705; Open &middot; Closes 22:30</span>
+<nav>
+  <div class="nav-logo"><div class="badge">永</div><div><div>Yong Li Mini Market</div><div style="font-size:11px;opacity:.8;font-weight:400">永利迷你超市</div></div></div>
+  <div class="nav-right"><span>中文</span><button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button></div>
+</nav>
+<header class="hero">
+  <div class="hero-loc">📍 Skudai, Johor Bahru &nbsp;|&nbsp; 📍 柔佛士古来</div>
+  <h1>Your Friendly Neighborhood<br>Mini Market<br><span style="font-size:18px;font-weight:400;opacity:.9">您贴心的邻里生活超市</span></h1>
+  <p>Order daily groceries, ice-cold drinks, household goods, and local essentials. Fast delivery straight to your doorstep!<br><span style="opacity:.8;font-size:12px">每日新鲜食品、冰镇饮料、家庭用品一应俱全，士古来极速送达。</span></p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Order Now 立即下单</button>
+    <button class="btn-wh" onclick="window.open('https://wa.me/601123456789','_blank')">WhatsApp Chat 微信客服</button>
   </div>
-
-  <!-- HERO -->
-  <header class="hero">
-    <span class="hero-tag">&#x1F6D2; Mini Market &middot; 商店</span>
-    <h1>Yong Li Mini Market</h1>
-    <p class="hero-zh">永利迷你市场 &middot; 士姑來</p>
-    <div class="hero-btns">
-      <a href="#products" class="btn-primary">Shop Now</a>
-      <a href="#deals" class="btn-outline">View Deals</a>
-    </div>
-  </header>
-
-  <!-- DEALS BANNER -->
-  <section id="deals" class="deals-banner">
-    <i class="fa-solid fa-tag"></i>
-    <div>
-      <strong>Today's Deals 今日特价</strong>
-      <p>Up to 30% off on household &amp; snacks!</p>
-    </div>
-  </section>
-
-  <!-- CATEGORIES -->
-  <section class="section">
-    <h2>Categories 分类</h2>
-    <div class="cat-grid">
-      <div class="cat-card"><i class="fa-solid fa-apple-whole"></i><span>Fresh Produce</span></div>
-      <div class="cat-card"><i class="fa-solid fa-cookie-bite"></i><span>Snacks</span></div>
-      <div class="cat-card"><i class="fa-solid fa-bottle-water"></i><span>Drinks</span></div>
-      <div class="cat-card"><i class="fa-solid fa-house"></i><span>Household</span></div>
-    </div>
-  </section>
-
-  <!-- PRODUCTS -->
-  <section id="products" class="section">
-    <h2>Popular Items 热门商品</h2>
-    <div class="products-grid">
-      <div class="prod-card">
-        <div class="prod-emoji">&#x1F34C;</div>
-        <p class="prod-name">Pisang Emas</p>
-        <p class="prod-price">RM 3.50 <span class="old-price">RM 4.50</span></p>
-        <button class="add-btn">+ Add to Cart</button>
-      </div>
-      <div class="prod-card">
-        <div class="prod-emoji">&#x1F964;</div>
-        <p class="prod-name">100Plus 500ml</p>
-        <p class="prod-price">RM 1.80</p>
-        <button class="add-btn">+ Add to Cart</button>
-      </div>
-      <div class="prod-card">
-        <div class="prod-emoji">&#x1F35C;</div>
-        <p class="prod-name">Maggi Mee (5pk)</p>
-        <p class="prod-price">RM 4.20 <span class="old-price">RM 5.00</span></p>
-        <button class="add-btn">+ Add to Cart</button>
-      </div>
-      <div class="prod-card">
-        <div class="prod-emoji">&#x1F9F4;</div>
-        <p class="prod-name">Dettol Soap</p>
-        <p class="prod-price">RM 2.90</p>
-        <button class="add-btn">+ Add to Cart</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- AI CHAT WIDGET -->
-  <section class="section">
-    <h2>AI Assistant 智能助手</h2>
-    <div class="chat-widget">
-      <div class="chat-header">
-        <span class="ai-dot"></span> Online &mdash; Ask me anything!
-      </div>
-      <div class="chat-body" id="chatBody">
-        <div class="ai-bubble">&#x1F44B; Hi! I'm Yong Li's AI assistant. Ask me about products, prices, or today's promotions! 您好！有什么可以帮您？</div>
-      </div>
-      <div class="chat-input-row">
-        <input id="chatInput" type="text" placeholder="Ask about products..." />
-        <button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- STORE INFO -->
-  <section class="section info-section">
-    <h2>Store Info</h2>
-    <div class="info-card">
-      <div class="info-row"><i class="fa-solid fa-clock"></i> Open daily until 22:30 <span class="badge-open">Open Now</span></div>
-      <div class="info-row"><i class="fa-solid fa-map-pin"></i> 33, Jalan Hang Lekir 20, Taman Skudai Baru, 81300 Skudai, Johor</div>
-      <div class="info-row"><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/60" target="_blank">Order via WhatsApp</a></div>
-      <div class="info-row"><i class="fa-solid fa-map"></i> <a href="https://maps.google.com/?q=Yong+Li+Mini+Market+Skudai" target="_blank">Get Directions</a></div>
-    </div>
-  </section>
-
-  <!-- WHATSAPP CTA -->
-  <div class="wa-cta">
-    <a href="https://wa.me/60" class="wa-btn"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>
+  <div class="open-pill"><span class="open-dot"></span> STORE OPEN 营业中 &nbsp;8:00 – 22:30</div>
+</header>
+<div class="delivery-banner">
+  <div class="icon">🚚</div>
+  <div><strong>FREE Home Delivery! 免费送货上门！</strong><p>Spend RM50+ for FREE delivery in Skudai. 消费满 RM50 起免运费，1–2 小时内极速送达。</p></div>
+</div>
+<section class="section">
+  <div class="section-title">Today's Deals 今日特惠 <span>🔥 Save big today!</span></div>
+  <div class="deals-grid">
+    <div class="deal-card"><div class="deal-badge">HOT</div><div class="deal-emoji">🍺</div><div class="deal-info"><div class="deal-name">Tiger Beer 6-Pack</div><div class="deal-zh">老虎啤酒 6罐装</div><div><span class="deal-price">RM 28.90</span><span class="deal-old">RM 35.00</span></div><button class="deal-add" onclick="addToCart('Tiger Beer 6-Pack','RM 28.90',this)">+ Add to Cart</button></div></div>
+    <div class="deal-card"><div class="deal-badge">SALE</div><div class="deal-emoji">🍜</div><div class="deal-info"><div class="deal-name">Maggi Mee (5pk)</div><div class="deal-zh">美极鸡味面 5包装</div><div><span class="deal-price">RM 4.20</span><span class="deal-old">RM 5.50</span></div><button class="deal-add" onclick="addToCart('Maggi Mee 5pk','RM 4.20',this)">+ Add to Cart</button></div></div>
+    <div class="deal-card"><div class="deal-badge">NEW</div><div class="deal-emoji">🧴</div><div class="deal-info"><div class="deal-name">Dettol Hand Wash</div><div class="deal-zh">滴露洗手液</div><div><span class="deal-price">RM 6.90</span><span class="deal-old">RM 9.00</span></div><button class="deal-add" onclick="addToCart('Dettol Hand Wash','RM 6.90',this)">+ Add to Cart</button></div></div>
+    <div class="deal-card"><div class="deal-badge">HOT</div><div class="deal-emoji">🥤</div><div class="deal-info"><div class="deal-name">100Plus 6-Pack</div><div class="deal-zh">100加路 6罐装</div><div><span class="deal-price">RM 9.50</span><span class="deal-old">RM 12.00</span></div><button class="deal-add" onclick="addToCart('100Plus 6-Pack','RM 9.50',this)">+ Add to Cart</button></div></div>
   </div>
-
-  <script src="app.js"></script>
+</section>
+<section id="products" class="section">
+  <div class="section-title">Browse Our Store 店内商品分类</div>
+  <div class="cat-tabs">
+    <div class="cat-tab active" onclick="filterCat(this,'all')">All 全部</div>
+    <div class="cat-tab" onclick="filterCat(this,'drinks')">Drinks 酒水</div>
+    <div class="cat-tab" onclick="filterCat(this,'snacks')">Snacks 零食</div>
+    <div class="cat-tab" onclick="filterCat(this,'household')">Household 家庭</div>
+    <div class="cat-tab" onclick="filterCat(this,'essentials')">Essentials 日用</div>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <div class="prod-card" data-cat="drinks"><div class="prod-emoji-wrap">🍺</div><div class="prod-body"><div class="prod-name">Heineken 330ml</div><div class="prod-zh">喜力啤酒</div><div class="prod-price-row"><span class="prod-price">RM 5.50</span><button class="prod-add" onclick="addToCart('Heineken 330ml','RM 5.50',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="drinks"><div class="prod-emoji-wrap">🥤</div><div class="prod-body"><div class="prod-name">Milo Tin 400g</div><div class="prod-zh">美禄罐装</div><div class="prod-price-row"><span class="prod-price">RM 13.90</span><button class="prod-add" onclick="addToCart('Milo Tin 400g','RM 13.90',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="drinks"><div class="prod-emoji-wrap">🧃</div><div class="prod-body"><div class="prod-name">Pokka Lemon Tea</div><div class="prod-zh">宝格柠檬茶</div><div class="prod-price-row"><span class="prod-price">RM 2.80</span><button class="prod-add" onclick="addToCart('Pokka Lemon Tea','RM 2.80',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="drinks"><div class="prod-emoji-wrap">💧</div><div class="prod-body"><div class="prod-name">Spritzer 1.5L</div><div class="prod-zh">矿泉水大瓶</div><div class="prod-price-row"><span class="prod-price">RM 1.90</span><button class="prod-add" onclick="addToCart('Spritzer 1.5L','RM 1.90',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="snacks"><div class="prod-emoji-wrap">🍟</div><div class="prod-body"><div class="prod-name">Mamee Monster 6pk</div><div class="prod-zh">妈咪面 6包</div><div class="prod-price-row"><span class="prod-price">RM 3.50</span><button class="prod-add" onclick="addToCart('Mamee Monster 6pk','RM 3.50',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="snacks"><div class="prod-emoji-wrap">🍪</div><div class="prod-body"><div class="prod-name">Julie Peanut Butter</div><div class="prod-zh">茱莉花生饼干</div><div class="prod-price-row"><span class="prod-price">RM 4.90</span><button class="prod-add" onclick="addToCart('Julie Peanut Butter','RM 4.90',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="snacks"><div class="prod-emoji-wrap">🌽</div><div class="prod-body"><div class="prod-name">Twisties Cheese 60g</div><div class="prod-zh">芝士薯条</div><div class="prod-price-row"><span class="prod-price">RM 2.20</span><button class="prod-add" onclick="addToCart('Twisties Cheese','RM 2.20',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="snacks"><div class="prod-emoji-wrap">🍬</div><div class="prod-body"><div class="prod-name">Hacks Candy Tin</div><div class="prod-zh">哈克糖罐</div><div class="prod-price-row"><span class="prod-price">RM 3.80</span><button class="prod-add" onclick="addToCart('Hacks Candy Tin','RM 3.80',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="household"><div class="prod-emoji-wrap">🧴</div><div class="prod-body"><div class="prod-name">Softlan Fabric 1L</div><div class="prod-zh">顺滑衣物柔顺剂</div><div class="prod-price-row"><span class="prod-price">RM 7.50</span><button class="prod-add" onclick="addToCart('Softlan 1L','RM 7.50',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="household"><div class="prod-emoji-wrap">🫧</div><div class="prod-body"><div class="prod-name">Dynamo Detergent 3kg</div><div class="prod-zh">顶好洗衣粉</div><div class="prod-price-row"><span class="prod-price">RM 18.90</span><button class="prod-add" onclick="addToCart('Dynamo 3kg','RM 18.90',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="household"><div class="prod-emoji-wrap">🧻</div><div class="prod-body"><div class="prod-name">Paseo Tissue 10pk</div><div class="prod-zh">帕西欧抽纸</div><div class="prod-price-row"><span class="prod-price">RM 11.90</span><button class="prod-add" onclick="addToCart('Paseo Tissue 10pk','RM 11.90',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="household"><div class="prod-emoji-wrap">💡</div><div class="prod-body"><div class="prod-name">Osram LED 9W</div><div class="prod-zh">欧司朗节能灯泡</div><div class="prod-price-row"><span class="prod-price">RM 8.50</span><button class="prod-add" onclick="addToCart('Osram LED 9W','RM 8.50',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="essentials"><div class="prod-emoji-wrap">🍚</div><div class="prod-body"><div class="prod-name">Beras Jasmine 5kg</div><div class="prod-zh">泰国香米</div><div class="prod-price-row"><span class="prod-price">RM 22.50</span><button class="prod-add" onclick="addToCart('Beras Jasmine 5kg','RM 22.50',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="essentials"><div class="prod-emoji-wrap">🥚</div><div class="prod-body"><div class="prod-name">Eggs Grade A (10pcs)</div><div class="prod-zh">A级鸡蛋</div><div class="prod-price-row"><span class="prod-price">RM 5.00</span><button class="prod-add" onclick="addToCart('Eggs A Grade 10pcs','RM 5.00',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="essentials"><div class="prod-emoji-wrap">🛢️</div><div class="prod-body"><div class="prod-name">Knife Cooking Oil 2kg</div><div class="prod-zh">刀唛食用油</div><div class="prod-price-row"><span class="prod-price">RM 12.80</span><button class="prod-add" onclick="addToCart('Knife Oil 2kg','RM 12.80',this)">+</button></div></div></div>
+    <div class="prod-card" data-cat="essentials"><div class="prod-emoji-wrap">🧂</div><div class="prod-body"><div class="prod-name">Kicap Manis ABC</div><div class="prod-zh">ABC甜酱油</div><div class="prod-price-row"><span class="prod-price">RM 3.90</span><button class="prod-add" onclick="addToCart('ABC Kicap Manis','RM 3.90',this)">+</button></div></div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-title">Popular in Skudai 士古来热门好物</div>
+  <div class="popular-grid">
+    <div class="pop-card"><div class="pop-emoji">🍺</div><div class="pop-name">Tiger Beer</div><div class="pop-price">RM 28.90</div></div>
+    <div class="pop-card"><div class="pop-emoji">🍜</div><div class="pop-name">Maggi Mee</div><div class="pop-price">RM 4.20</div></div>
+    <div class="pop-card"><div class="pop-emoji">🥤</div><div class="pop-name">100Plus</div><div class="pop-price">RM 9.50</div></div>
+    <div class="pop-card"><div class="pop-emoji">🍚</div><div class="pop-name">Beras 5kg</div><div class="pop-price">RM 22.50</div></div>
+    <div class="pop-card"><div class="pop-emoji">🥚</div><div class="pop-name">Eggs A Grade</div><div class="pop-price">RM 5.00</div></div>
+    <div class="pop-card"><div class="pop-emoji">🧻</div><div class="pop-name">Paseo Tissue</div><div class="pop-price">RM 11.90</div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-title">Store Info 店铺信息</div>
+  <div class="info-card">
+    <div class="info-row"><div class="info-icon">🕐</div><div><span class="info-label">Opening Hours 营业时间</span>Daily 8:00 AM – 10:30 PM &nbsp;<span class="open-badge">Open Now</span></div></div>
+    <div class="info-row"><div class="info-icon">📍</div><div><span class="info-label">Address 地址</span>33, Jalan Hang Lekir 20, Taman Skudai Baru, 81300 Skudai, Johor</div></div>
+    <div class="info-row"><div class="info-icon">📞</div><div><span class="info-label">Phone 电话</span>+60 11-2345 678</div></div>
+    <div class="info-row"><div class="info-icon">🗺️</div><div><span class="info-label">Navigation 导航</span><a href="https://maps.google.com/?q=33+Jalan+Hang+Lekir+20+Skudai+Johor" target="_blank" style="color:#c0392b;font-weight:600">Google Maps →</a></div></div>
+  </div>
+  <iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.3582492589574!2d103.6263593!3d1.5439499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da76b5fc6f74a9%3A0xe67db5cfbe81ca99!2sJalan%20Hang%20Lekir%2020%2C%20Taman%20Ungku%20Tun%20Aminah%2C%2081300%20Skudai%2C%20Johor!5e0!3m2!1sen!2smy!4v1680000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+<div class="wa-section">
+  <button class="wa-btn" onclick="window.open('https://wa.me/601123456789','_blank')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.848L.057 23.966l6.255-1.641C8.004 23.433 9.964 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.663-.523-5.178-1.432l-.371-.22-3.844 1.008 1.028-3.755-.242-.387C2.523 15.663 2 13.891 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Order via WhatsApp &nbsp;|&nbsp; 通过 WhatsApp 下单
+  </button>
+</div>
+<footer>
+  <div style="margin-bottom:8px;font-size:13px;color:#ddd">© 2026 Yong Li Mini Market. All Rights Reserved.</div>
+  <a href="#">Terms</a> <a href="#">Privacy</a>
+  <div style="margin-top:8px;font-size:11px">Serving Skudai since 2012 · 自2012年服务士古来居民</div>
+</footer>
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">🛒 Your Cart 购物车<button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty">Your cart is empty!<br>您的购物车是空的！</div></div>
+  <div class="cart-footer"><div class="cart-total"><span>Total 合计</span><span id="cartTotal">RM 0.00</span></div><button class="checkout-btn" onclick="checkoutWA()">Checkout via WhatsApp 通过WhatsApp下单</button></div>
+</div>
+<div class="chat-fab" onclick="toggleChat()">💬</div>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head"><span class="chat-dot"></span>Yong Li Assistant 永利智能助手<span class="chat-zh">Online</span></div>
+  <div class="chat-quick">
+    <button class="quick-btn" onclick="quickMsg('What are today deals?')">🔥 Deals特惠</button>
+    <button class="quick-btn" onclick="quickMsg('What are your store hours?')">🕒 Hours时间</button>
+    <button class="quick-btn" onclick="quickMsg('What is your address?')">📍 Address地址</button>
+    <button class="quick-btn" onclick="quickMsg('How does delivery work?')">🚚 Delivery配送</button>
+  </div>
+  <div class="chat-body" id="chatBody"><div class="ai-msg">👋 Hi! I am Yong Li assistant. Ask me about products or deals!<br><span style="font-size:11px;opacity:.8">您好！有什么可以帮您？</span></div></div>
+  <div class="chat-input-row"><input id="chatInput" type="text" placeholder="Ask about products..." onkeydown="if(event.key==='Enter')sendChat()"/><button class="chat-send" onclick="sendChat()">➤</button></div>
+</div>
+<script>
+let cart=[];
+function addToCart(name,price,btn){const p=parseFloat(price.replace('RM','').trim());const ex=cart.find(i=>i.name===name);if(ex)ex.qty++;else cart.push({name,price:p,qty:1});updateCartUI();btn.textContent='✓ Added!';btn.style.background='#27ae60';setTimeout(()=>{btn.textContent=btn.textContent.includes('+')?'+ Add to Cart':'+';btn.style.background='';},1400);}
+function updateCartUI(){const count=cart.reduce((s,i)=>s+i.qty,0);document.getElementById('cartCount').textContent=count;const total=cart.reduce((s,i)=>s+i.price*i.qty,0);document.getElementById('cartTotal').textContent='RM '+total.toFixed(2);const el=document.getElementById('cartItems');if(!cart.length){el.innerHTML='<div class="cart-empty">Your cart is empty!<br>您的购物车是空的！</div>';return;}el.innerHTML=cart.map((item,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:13px"><div><div style="font-weight:600">${item.name}</div><div style="color:#c0392b">RM ${item.price.toFixed(2)} x${item.qty}</div></div><button onclick="removeItem(${i})" style="background:#fee;border:none;border-radius:6px;padding:4px 10px;color:#c0392b;cursor:pointer">✕</button></div>`).join('');}
+function removeItem(i){cart.splice(i,1);updateCartUI();}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('open');}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');}
+function checkoutWA(){if(!cart.length)return;const items=cart.map(i=>`• ${i.name} x${i.qty} = RM${(i.price*i.qty).toFixed(2)}`).join('%0A');const total=cart.reduce((s,i)=>s+i.price*i.qty,0);const msg=`Hello Yong Li! I would like to order:%0A${items}%0ATotal: RM${total.toFixed(2)}`;window.open('https://wa.me/601123456789?text='+msg,'_blank');}
+function filterCat(tab,cat){document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');document.querySelectorAll('.prod-card').forEach(card=>{card.style.display=(cat==='all'||card.dataset.cat===cat)?'':'none';});}
+function toggleChat(){document.getElementById('chatPanel').classList.toggle('open');}
+function quickMsg(msg){document.getElementById('chatInput').value=msg;sendChat();}
+async function sendChat(){const input=document.getElementById('chatInput');const body=document.getElementById('chatBody');const msg=input.value.trim();if(!msg)return;const ub=document.createElement('div');ub.className='user-msg';ub.textContent=msg;body.appendChild(ub);input.value='';const t=document.createElement('div');t.className='ai-msg';t.textContent='...';body.appendChild(t);body.scrollTop=body.scrollHeight;try{const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:300,system:'You are the friendly AI sales assistant for Yong Li Mini Market in Skudai, Johor. Help with products, prices, deals, delivery (free above RM50, 1-2hr), hours (8am-10:30pm), address (33 Jalan Hang Lekir 20 Skudai). Reply in same language as customer.',messages:[{role:'user',content:msg}]})});const data=await res.json();t.textContent=data.content?.[0]?.text||'Sorry, please try again!';}catch(e){t.textContent='Sorry! Please contact us on WhatsApp.'}body.scrollTop=body.scrollHeight;}
+</script>
 </body>
 </html>
